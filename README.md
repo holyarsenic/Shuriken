@@ -14,44 +14,25 @@
 
 ---
 
-## Table of Contents
+## Overview
 
-- [Description](#description)
-- [Core Features](#core-features)
-- [Architecture](#architecture)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [Development Setup](#development-setup)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
+Shuriken enables users to share images, build follower relationships, and interact with content through likes, comments, and real-time notifications. The platform combines an Express.js backend with a React frontend to deliver a responsive, cross-device experience.
 
 ---
 
-## Description
+## Key Features
 
-Shuriken is a full-stack social media platform enabling users to share images, build follower relationships, and engage with content through comments, likes, and real-time notifications. The system combines a RESTful API backend with a modern React frontend to deliver a cohesive user experience.
-
----
-
-## Core Features
-
-### Backend (Express.js)
 - **REST API** with versioned endpoints (`/api/v1`) for user management, posts, comments, likes, and analytics
-- **MongoDB integration** using Mongoose for data modeling and persistence
-- **File upload support** via Multer middleware for media content
-- **Real-time notifications** using Firebase Cloud Messaging (FCM)
-
-### Frontend (React)
-- **Context-based state management** for user profiles, posts, comments, and notifications
-- **Dashboard analytics** with interactive charts and metrics
-- **Responsive UI components** for cross-device compatibility
+- **MongoDB** integration via Mongoose for data modeling and persistence
+- **Media uploads** using Multer middleware
+- **Real-time notifications** powered by Firebase Cloud Messaging (FCM)
+- **Frontend state management** using React Context API
+- **Interactive analytics dashboard** with visual metrics
+- **Responsive design** for desktop and mobile compatibility
 
 ---
 
 ## Architecture
-
-A high-level view of the system components:
 
 ```mermaid
 flowchart TD
@@ -65,20 +46,11 @@ flowchart TD
     API --> FCM
 ```
 
----
-
-## Getting Started
-
-```bash
-# Clone the repository
-git clone https://github.com/holyarsenic/Shuriken.git
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
+**Components**:
+- **Express.js**: Handles API requests, authentication, and business logic
+- **MongoDB**: Stores user data, posts, and relationships
+- **Firebase Cloud Messaging**: Delivers real-time notifications
+- **React**: Manages frontend UI and state with Context API
 
 ---
 
@@ -86,7 +58,7 @@ npm run dev
 
 ```
 .
-├── Backend
+├── backend/
 │   ├── src/
 │   │   ├── controllers/       # API route handlers
 │   │   ├── models/            # Mongoose data models
@@ -94,18 +66,18 @@ npm run dev
 │   │   ├── middlewares/       # Authentication and file upload middleware
 │   │   └── utils/             # Helper functions and error handling
 │   └── package.json
-└── Frontend
+└── frontend/
     ├── src/
-    │   ├── components/        # Reusable UI components
+    │   ├── components/        # Reusable UI elements
     │   ├── context/           # React Context providers
     │   ├── pages/             # Page-level components
     │   └── utils/             # API clients and notification services
-    └── public/              # Static assets and service workers
+    └── public/                # Static assets and service workers
 ```
 
 ---
 
-## Development Setup
+## Setup
 
 ### Requirements
 - Node.js (v18+ recommended)
@@ -113,16 +85,25 @@ npm run dev
 - Firebase Cloud Messaging credentials
 
 ### Steps
-1. Clone the repository
-2. Install dependencies: `npm install`
+1. Clone the repository:  
+   ```bash
+   git clone https://github.com/holyarsenic/Shuriken.git
+   ```
+2. Install dependencies:  
+   ```bash
+   npm install
+   ```
 3. Configure environment variables (`.env`)
-4. Start the development server: `npm run dev`
+4. Start the development server:  
+   ```bash
+   npm run dev
+   ```
 
 ---
 
 ## Deployment
 
-- **Frontend**: Deployed on Vercel using Vite
+- **Frontend**: Built with Vite and deployed on Vercel
 - **Backend**: Hosted on Render.com
 - **Database**: MongoDB (self-hosted or cloud)
 
@@ -131,12 +112,21 @@ npm run dev
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit changes: `git commit -m 'feat: add feature'`
-4. Push to GitHub: `git push origin feature/your-feature`
+2. Create a feature branch:  
+   ```bash
+   git checkout -b feature/your-feature
+   ```
+3. Commit changes:  
+   ```bash
+   git commit -m 'feat: add feature'
+   ```
+4. Push to GitHub:  
+   ```bash
+   git push origin feature/your-feature
+   ```
 5. Open a pull request
 
-Follow existing code style and include tests for new features.
+Adhere to existing code conventions and include tests for new features.
 
 ---
 
