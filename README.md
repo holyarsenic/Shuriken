@@ -3,32 +3,23 @@
 > Full-stack social media platform for image discovery and community interaction.
 
 <div align="center">
-  <img src="https://img.shields.io/badge/GitHub_stars-3B0764?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a" alt="stars"/>
-  <img src="https://img.shields.io/github/forks/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="forks"/>
-  <img src="https://img.shields.io/github/issues/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="issues"/>
-  <img src="https://img.shields.io/github/last-commit/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="last commit"/>
-  
-  <img src="https://img.shields.io/npm/v/backend?style=for-the-badge&logo=npm&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="npm version"/>
-  <img src="https://img.shields.io/badge/license-ISC-3B0764?style=for-the-badge&labelColor=0a0a0a" alt="license"/>
+  <img src="https://img.shields.io/badge/GitHub_stars-3B0764?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a" alt="GitHub stars"/>
+  <img src="https://img.shields.io/github/forks/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="GitHub forks"/>
+  <img src="https://img.shields.io/github/issues/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="GitHub issues"/>
+  <img src="https://img.shields.io/github/last-commit/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="Last commit"/>
+  <img src="https://img.shields.io/npm/v/backend?style=for-the-badge&logo=npm&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="NPM version"/>
+  <img src="https://img.shields.io/badge/license-ISC-3B0764?style=for-the-badge&labelColor=0a0a0a" alt="License"/>
 </div>
-
----
-
-## Overview
-
-Shuriken enables users to share images, build follower relationships, and interact with content through likes, comments, and real-time notifications. The platform combines an Express.js backend with a React frontend to deliver a responsive, cross-device experience.
 
 ---
 
 ## Key Features
 
-- **REST API** with versioned endpoints (`/api/v1`) for user management, posts, comments, likes, and analytics
-- **MongoDB** integration via Mongoose for data modeling and persistence
-- **Media uploads** using Multer middleware
-- **Real-time notifications** powered by Firebase Cloud Messaging (FCM)
-- **Frontend state management** using React Context API
-- **Interactive analytics dashboard** with visual metrics
-- **Responsive design** for desktop and mobile compatibility
+- **Image sharing** with user-generated content and media uploads
+- **Social interactions** including followers, likes, and comments
+- **Real-time notifications** via Firebase Cloud Messaging (FCM)
+- **Analytics dashboard** with visual metrics for user activity
+- **Responsive design** for seamless desktop and mobile use
 
 ---
 
@@ -36,21 +27,16 @@ Shuriken enables users to share images, build follower relationships, and intera
 
 ```mermaid
 flowchart TD
-    User["👤 User / Browser"]
-    API["⚙️ Express API"]
-    DB[("🗄️ MongoDB")]
-    FCM["🛰️ Firebase Cloud Messaging"] 
-
-    User --> API
-    API --> DB
-    API --> FCM
+    User["User / Browser"] --> API["Express API"]
+    API --> DB[("MongoDB")]
+    API --> FCM["Firebase Cloud Messaging"]
 ```
 
-**Components**:
-- **Express.js**: Handles API requests, authentication, and business logic
-- **MongoDB**: Stores user data, posts, and relationships
-- **Firebase Cloud Messaging**: Delivers real-time notifications
-- **React**: Manages frontend UI and state with Context API
+**Core Components**:
+- **Backend**: Express.js with REST API endpoints, Multer for media uploads, and Mongoose for MongoDB integration
+- **Database**: MongoDB for storing user data, posts, and relationships
+- **Notifications**: Firebase Cloud Messaging for real-time delivery
+- **Frontend**: React with Context API for state management and Vite for build optimization
 
 ---
 
@@ -62,14 +48,14 @@ flowchart TD
 │   ├── src/
 │   │   ├── controllers/       # API route handlers
 │   │   ├── models/            # Mongoose data models
-│   │   ├── routes/            # Express route definitions
-│   │   ├── middlewares/       # Authentication and file upload middleware
-│   │   └── utils/             # Helper functions and error handling
+│   │   ├── routes/            # Versioned REST API routes
+│   │   ├── middlewares/       # Authentication and file upload logic
+│   │   └── utils/             # Shared helpers and error handling
 │   └── package.json
 └── frontend/
     ├── src/
     │   ├── components/        # Reusable UI elements
-    │   ├── context/           # React Context providers
+    │   ├── context/           # State management providers
     │   ├── pages/             # Page-level components
     │   └── utils/             # API clients and notification services
     └── public/                # Static assets and service workers
@@ -77,14 +63,14 @@ flowchart TD
 
 ---
 
-## Setup
+## Getting Started
 
-### Requirements
-- Node.js (v18+ recommended)
+### Prerequisites
+- Node.js (v18+)
 - MongoDB instance
 - Firebase Cloud Messaging credentials
 
-### Steps
+### Installation
 1. Clone the repository:  
    ```bash
    git clone https://github.com/holyarsenic/Shuriken.git
@@ -93,8 +79,8 @@ flowchart TD
    ```bash
    npm install
    ```
-3. Configure environment variables (`.env`)
-4. Start the development server:  
+3. Configure environment variables in `.env`
+4. Start development:  
    ```bash
    npm run dev
    ```
@@ -103,8 +89,8 @@ flowchart TD
 
 ## Deployment
 
-- **Frontend**: Built with Vite and deployed on Vercel
-- **Backend**: Hosted on Render.com
+- **Frontend**: Built with Vite and deployed on [Vercel](https://vercel.com)
+- **Backend**: Hosted on [Render.com](https://render.com)
 - **Database**: MongoDB (self-hosted or cloud)
 
 ---
@@ -116,7 +102,7 @@ flowchart TD
    ```bash
    git checkout -b feature/your-feature
    ```
-3. Commit changes:  
+3. Commit changes using conventional commits:  
    ```bash
    git commit -m 'feat: add feature'
    ```
@@ -124,12 +110,12 @@ flowchart TD
    ```bash
    git push origin feature/your-feature
    ```
-5. Open a pull request
+5. Submit a pull request
 
-Adhere to existing code conventions and include tests for new features.
+Follow existing code conventions and include tests for new functionality.
 
 ---
 
 ## License
 
-This project is licensed under the [ISC License](LICENSE).
+Distributed under the [ISC License](LICENSE).
