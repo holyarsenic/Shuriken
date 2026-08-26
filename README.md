@@ -1,3 +1,4 @@
+
 # Shuriken
 
 > Full-stack social media platform for image discovery and community engagement.
@@ -18,20 +19,19 @@
 - [Contributing](#contributing)
 - [License](#license)
 
-## Description
+## 📝 Description
 
-Shuriken is a full-stack social media application tailored for image discovery and community interaction. It provides developers and users with a complete system for sharing visual content, establishing user profiles, and managing social interactions such as likes, follows, and comments.
+Shuriken is a modern, full-stack social media platform designed for seamless image discovery, sharing, and community interaction. Built with a robust Node.js/Express backend and a dynamic React frontend powered by Vite, Shuriken offers users an immersive experience to share visual content, customize profiles, and engage with others through comments, likes, and real-time notifications.
 
-The backend is built with Node.js and Express, using Mongoose for MongoDB schema modeling and Multer to handle multipart media uploads. On the client side, the application utilizes React bundled with Vite, structuring client-side state across dedicated Context API providers for user profiles, post feeds, comments, and dashboard statistics.
+The backend leverages MongoDB with Mongoose for structured data modeling, Multer for handling media uploads, and Cloudinary for cloud-based image management. On the client side, the application utilizes React's Context API to manage global state efficiently across user profiles, post feeds, comments, and dashboard analytics.
+## ✨ Key Features
 
-## Key Features
-
-- ** Image Upload and Post Management** — Handles media-driven post creation and retrieval using Multer for file uploads and Express REST routing.
-- ** Followers and Social Graph** — Enables user connections through dedicated follow list routes and profile relationship management.
-- ** Community Comments and Likes** — Provides dedicated API endpoints and frontend context providers for liking posts and submitting comments.
-- ** Activity Analytics Dashboard** — Calculates and serves aggregated user activity metrics through dedicated dashboard endpoints and client state.
-- ** Real-Time Notification Delivery** — Integrates Firebase Cloud Messaging (FCM) to dispatch social interaction alerts to users.
-
+- **📸 Image Upload & Post Management** — Seamless media-driven post creation and retrieval using Multer and Cloudinary for secure cloud storage.
+- **👥 Social Graph & Connections** — Follow and unfollow users with dedicated relationship management and custom follow lists.
+- **💬 Interactive Comments & Likes** — Real-time engagement with posts through likes and nested comment sections supported by dedicated API endpoints.
+- **📊 Activity Analytics Dashboard** — Interactive charts (Line and Pie) displaying aggregated user activity and post metrics.
+- **🔔 Real-Time Notifications** — Push notifications powered by Firebase Cloud Messaging (FCM) to alert users of social interactions instantly.
+- **🎨 Theme Customization** — Built-in support for light and dark themes managed via React Context.
 ## Use Cases
 
 - Running a self-hosted image-sharing community and social feed platform.
@@ -53,9 +53,17 @@ flowchart TD
     API --> DB
 ```
 
-## Quick Start
+## ⚡ Quick Start
 
-```bash
+bash
+# 1. Clone the repository
+git clone https://github.com/holyarsenic/Shuriken.git
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the dev server
+npm run dev
 
 # 1. Clone the repository
 git clone https://github.com/holyarsenic/Shuriken.git
@@ -67,147 +75,80 @@ npm install
 npm run dev
 ```
 
-## Key Dependencies
+## 📦 Key Dependencies
 
-```
-bcrypt: ^6.0.0
-cloudinary: ^2.10.0
-cookie-parser: ^1.4.7
-cors: ^2.8.6
-dotenv: ^17.4.2
-express: ^5.2.1
-firebase-admin: ^14.2.0
-jsonwebtoken: ^9.0.3
-mongoose: ^9.7.1
-mongoose-aggregate-paginate-v2: ^1.1.4
-multer: ^2.2.0
-```
+### Backend
+- **express** (`^5.2.1`) — Fast, unopinionated web framework
+- **mongoose** (`^9.7.1`) — MongoDB object modeling
+- **cloudinary** (`^2.10.0`) — Cloud image management
+- **multer** (`^2.2.0`) — Middleware for handling multipart/form-data
+- **jsonwebtoken** (`^9.0.3`) — User authentication
+- **bcrypt** (`^6.0.0`) — Password hashing
+- **firebase-admin** (`^14.2.0`) — Firebase Admin SDK for notifications
 
-## Available Scripts
+### Frontend
+- **react** — Component-based UI library
+- **vite** — Frontend build tool
+- **axios** — Promise-based HTTP client
+- **firebase** — Client-side Firebase SDK
+## 🚀 Available Scripts
 
-- **dev** — `npm run dev`
-- **start** — `npm run start`
+### Backend Scripts
+- `npm run dev` — Starts the backend development server using nodemon.
+- `npm run start` — Starts the production backend server.
 
-## Project Structure
+### Frontend Scripts
+- `npm run dev` — Starts the Vite development server.
+- `npm run build` — Builds the frontend application for production.
+## 📂 Project Structure
 
-```
+
 .
-├── Backend
+├── Backend/
 │   ├── package.json
-│   └── src
+│   └── src/
 │       ├── app.js
 │       ├── constants.js
-│       ├── controllers
-│       │   ├── comment.controller.js
-│       │   ├── dashboard.controller.js
-│       │   ├── followList.controller.js
-│       │   ├── like.controller.js
-│       │   ├── notification.controller.js
-│       │   ├── post.controller.js
-│       │   └── user.controller.js
-│       ├── db
-│       │   └── index.js
-│       ├── index.js
-│       ├── middlewares
-│       │   ├── auth.middleware.js
-│       │   └── multer.middleware.js
-│       ├── models
-│       │   ├── comment.models.js
-│       │   ├── followList.models.js
-│       │   ├── like.models.js
-│       │   ├── notification.models.js
-│       │   ├── post.models.js
-│       │   ├── postView.models.js
-│       │   └── user.models.js
-│       ├── routes
-│       │   ├── comment.routes.js
-│       │   ├── dashboard.routes.js
-│       │   ├── followList.routes.js
-│       │   ├── like.routes.js
-│       │   ├── notification.routes.js
-│       │   ├── post.routes.js
-│       │   └── user.routes.js
-│       └── utils
-│           ├── ApiError.js
-│           ├── ApiResponse.js
-│           ├── asynchandler.js
-│           ├── cloudnary.js
-│           ├── firebase.config.js
-│           └── sendNotification.js
-└── Frontend
-    ├── eslint.config.js
-    ├── firebase.js
-    ├── index.html
+│       ├── controllers/      # Express controllers (users, posts, comments, etc.)
+│       ├── db/               # Database connection setup
+│       ├── index.js          # Backend entry point
+│       ├── middlewares/      # Authentication and file upload middlewares
+│       ├── models/           # Mongoose schemas (User, Post, Comment, etc.)
+│       ├── routes/           # Express API routes
+│       └── utils/            # Helper functions (Cloudinary, Firebase, etc.)
+└── Frontend/
     ├── package.json
-    ├── public
-    │   ├── favicon.svg
-    │   ├── firebase-messaging-sw.js
-    │   ├── icons.svg
-    │   ├── shuriken-192x192.png
-    │   └── shuriken-512x512.png
-    ├── src
-    │   ├── App.jsx
-    │   ├── api
-    │   │   └── axios.js
-    │   ├── assets
-    │   │   └── Logo.jpeg
-    │   ├── components
-    │   │   ├── Comments.component.jsx
-    │   │   ├── DashboardCharts
-    │   │   │   ├── LineChart.jsx
-    │   │   │   └── PieChart.jsx
-    │   │   ├── EditPostPage.jsx
-    │   │   ├── EditProfilePage.jsx
-    │   │   ├── Followers.jsx
-    │   │   ├── Following.jsx
-    │   │   ├── LikedPosts.component.jsx
-    │   │   ├── Navbar.jsx
-    │   │   ├── NotificationPage.jsx
-    │   │   ├── ResponsiveComponents
-    │   │   │   └── RespCommentBox.jsx
-    │   │   └── SearchBar.component.jsx
-    │   ├── context
-    │   │   ├── channelProfile.jsx
-    │   │   ├── commentPage.jsx
-    │   │   ├── dashboardStats.jsx
-    │   │   ├── editPost.jsx
-    │   │   ├── followList.jsx
-    │   │   ├── homePost.jsx
-    │   │   ├── likedPosts.jsx
-    │   │   ├── notification.jsx
-    │   │   ├── specificPost.jsx
-    │   │   ├── theme.jsx
-    │   │   ├── user.jsx
-    │   │   └── userProfile.jsx
-    │   ├── index.css
-    │   ├── layout
-    │   │   ├── NavbarLayout.jsx
-    │   │   └── ProtectedRoute.jsx
-    │   ├── main.jsx
-    │   ├── pages
-    │   │   ├── Channel.jsx
-    │   │   ├── Create.jsx
-    │   │   ├── Dashboard.jsx
-    │   │   ├── History.jsx
-    │   │   ├── Home.jsx
-    │   │   ├── Login.jsx
-    │   │   ├── PostDetails.jsx
-    │   │   ├── Profile.jsx
-    │   │   ├── Register.jsx
-    │   │   └── Settings.jsx
-    │   └── utils
-    │       └── NotificationService.js
-    ├── vercel.json
-    └── vite.config.js
-```
+    ├── vite.config.js
+    ├── public/               # Static assets and service workers
+    └── src/
+        ├── api/              # Axios configuration
+        ├── components/       # Reusable UI components (Charts, Navbar, etc.)
+        ├── context/          # React Context providers for state management
+        ├── layout/           # Layout components (NavbarLayout, ProtectedRoute)
+        ├── pages/            # Page views (Home, Profile, Dashboard, etc.)
+        └── utils/            # Client-side utility functions
 
-## Development Setup
+## ⚙️ Development Setup
 
-### Node.js / JavaScript
-1. Install Node.js (v18+ recommended)
-2. Install dependencies: `npm install` (or `yarn` / `pnpm install` / `bun install`)
-3. Start the dev server: see the **Quick Start** above
+### Prerequisites
+- **Node.js** (v18+ recommended)
+- **MongoDB** instance (local or Atlas)
+- **Cloudinary** account (for image uploads)
+- **Firebase** project (for cloud messaging)
 
+### Installation & Configuration
+
+- **Backend Setup:**
+  1. Navigate to the `Backend` directory.
+  2. Install the backend packages using `npm install`.
+  3. Create a `.env` file with your MongoDB URI, JWT Secret, Cloudinary credentials, and Firebase Admin SDK keys.
+  4. Start the backend server in development mode using `npm run dev`.
+
+- **Frontend Setup:**
+  1. Navigate to the `Frontend` directory.
+  2. Install the frontend packages using `npm install`.
+  3. Configure your Firebase client credentials in `firebase.js`.
+  4. Start the Vite development server using `npm run dev`.
 ## Contributing
 
 Contributions are welcome! Here's the standard flow:
