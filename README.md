@@ -1,54 +1,32 @@
-<div align="center">
-
 # Shuriken
 
-> Full-stack social media platform for image discovery and community interaction.
+> Full-stack social media platform for image discovery and community engagement.
 
-<img src="https://img.shields.io/badge/GitHub_stars-3B0764?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a" alt="stars"/> <img src="https://img.shields.io/github/forks/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="forks"/> <img src="https://img.shields.io/github/issues/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="issues"/> <img src="https://img.shields.io/github/last-commit/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="last commit"/>
-
-<img src="https://img.shields.io/npm/v/backend?style=for-the-badge&logo=npm&logoColor=white&labelColor=0a0a0a&color=3B0764" alt="npm version"/> <img src="https://img.shields.io/badge/license-ISC-3B0764?style=for-the-badge&labelColor=0a0a0a" alt="license"/>
-
-</div>
-
-## Table of Contents
-
-- [Description](#description)
-- [Key Features](#key-features)
-- [Use Cases](#use-cases)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Quick Start](#quick-start)
-- [Key Dependencies](#key-dependencies)
-- [Available Scripts](#available-scripts)
-- [Project Structure](#project-structure)
-- [Development Setup](#development-setup)
-- [Deployment](#deployment)
-- [Contributors](#contributors)
-- [Contributing](#contributing)
-- [License](#license)
+![GitHub stars](https://img.shields.io/github/stars/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=black&color=8B5CF6&labelColor=white)
+![GitHub forks](https://img.shields.io/github/forks/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=black&color=8B5CF6&labelColor=white)
+![GitHub issues](https://img.shields.io/github/issues/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=black&color=8B5CF6&labelColor=white)
+![Last commit](https://img.shields.io/github/last-commit/holyarsenic/Shuriken?style=for-the-badge&logo=github&logoColor=black&color=8B5CF6&labelColor=white)
+![License](https://img.shields.io/badge/license-ISC-white?style=for-the-badge&labelColor=white&color=8B5CF6)
 
 ## Description
 
-Shuriken is a full-stack social media application engineered for content creation and community engagement. It powers structured web services to manage user profiles, image posts, comments, likes, follower relationships, real-time push notifications, and user dashboard analytics — delivered through both a RESTful API backend and a reactive client-side interface.
+Shuriken is a full-stack social media application tailored for image discovery and community interaction. It provides developers and users with a complete system for sharing visual content, establishing user profiles, and managing social interactions such as likes, follows, and comments.
+
+The backend is built with Node.js and Express, using Mongoose for MongoDB schema modeling and Multer to handle multipart media uploads. On the client side, the application utilizes React bundled with Vite, structuring client-side state across dedicated Context API providers for user profiles, post feeds, comments, and dashboard statistics.
 
 ## Key Features
 
-- **Modular Express REST API** — Exposes structured backend endpoints under `/api/v1` for users, follow lists, posts, comments, likes, notifications, and dashboard data.
-- **MongoDB Data Persistence** — Uses Mongoose to connect to MongoDB for schema modeling and structured data storage.
-- **React Context State Architecture** — Manages client-side domain state using React Context providers for profiles, posts, comments, likes, and analytics.
-- **Middleware Request Processing** — Configures Express middleware for cookie parsing, CORS support, static file serving, and JSON body parsing.
-- **Multipart File Upload Support** — Utilizes Multer middleware on the backend to handle image and file uploads for media content.
-- **Real-Time Push Notifications** — Firebase Cloud Messaging (FCM) integration delivers live notifications to users, backed by a dedicated service worker
+- ** Image Upload and Post Management** — Handles media-driven post creation and retrieval using Multer for file uploads and Express REST routing.
+- ** Followers and Social Graph** — Enables user connections through dedicated follow list routes and profile relationship management.
+- ** Community Comments and Likes** — Provides dedicated API endpoints and frontend context providers for liking posts and submitting comments.
+- ** Activity Analytics Dashboard** — Calculates and serves aggregated user activity metrics through dedicated dashboard endpoints and client state.
+- ** Real-Time Notification Delivery** — Integrates Firebase Cloud Messaging (FCM) to dispatch social interaction alerts to users.
 
 ## Use Cases
 
-- Deploying a self-hosted social networking platform with user profile and post discovery features.
-- Serving as a full-stack reference architecture for Express and React application development.
-- Building community platforms with modular state management and dashboard metrics.
-
-## Tech Stack
-
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+- Running a self-hosted image-sharing community and social feed platform.
+- Serving as a reference implementation for React and Express applications using Context API state management.
+- Prototyping social interaction features such as follower graphs, media uploads, and post engagement.
 
 **Notable libraries:** Mongoose, Multer
 
@@ -58,10 +36,11 @@ A high-level view of how the main pieces fit together:
 
 ```mermaid
 flowchart TD
-    User["👤 User / Browser"]
-    API["⚙️ Express API"]
-    DB[("🗄️ MongoDB")]
-    FCM["🛰️ Firebase Cloud Messaging"] 
+    User["User / Browser"]
+    API["Express API"]
+    User --> API
+    DB[("MongoDB")]
+    API --> DB
 ```
 
 ## Quick Start
@@ -219,20 +198,7 @@ multer: ^2.2.0
 2. Install dependencies: `npm install` (or `yarn` / `pnpm install` / `bun install`)
 3. Start the dev server: see the **Quick Start** above
 
-## Deployment
-
-Frontend Vercel — Vite-built React app
-Render (Backend)
-
-## Contributors
-
-<p align="left">
-<a href="https://github.com/holyarsenic" title="holyarsenic"><img src="https://avatars.githubusercontent.com/u/253408897?v=4&s=64" width="64" height="64" alt="holyarsenic" style="border-radius:50%" /></a>
-</p>
-
-[See the full list of contributors →](https://github.com/holyarsenic/Shuriken/graphs/contributors)
-
-## 👥 Contributing
+## Contributing
 
 Contributions are welcome! Here's the standard flow:
 
